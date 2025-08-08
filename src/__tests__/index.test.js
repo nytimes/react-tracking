@@ -14,9 +14,6 @@ describe('react-tracking', () => {
   it('exports useTracking', () => {
     expect(index.useTracking).toBeDefined();
   });
-  it('exports TrackingPropType', () => {
-    expect(index.TrackingPropType).toBeDefined();
-  });
   it('exports track', () => {
     expect(index.track).toBeDefined();
   });

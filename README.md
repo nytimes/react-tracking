@@ -42,13 +42,13 @@ The `@track()` decorator will expose a `tracking` prop on the component it wraps
 ```js
 {
   // tracking prop provided by @track()
-  tracking: PropTypes.shape({
+  tracking: {
     // function to call to dispatch tracking events
-    trackEvent: PropTypes.func,
+    trackEvent: (eventData: object) => void,
 
     // function to call to grab contextual tracking data
-    getTrackingData: PropTypes.func,
-  });
+    getTrackingData: () => object,
+  }
 }
 ```
 
@@ -507,23 +507,6 @@ This library simply merges (using [deepmerge]) the tracking data objects togethe
 
 You can get the type definitions for React Tracking from DefinitelyTyped using `@types/react-tracking`. For an always up-to-date example of syntax, you should consult [the react-tracking type tests](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react-tracking/test/react-tracking-with-types-tests.tsx).
 
-### PropType Support
-
-The `props.tracking` PropType is exported for use, if desired:
-
-```js
-import { TrackingPropType } from 'react-tracking';
-```
-
-Alternatively, if you want to just silence proptype errors when using [eslint react/prop-types](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/prop-types.md), you can add this to your eslintrc:
-
-```json
-{
-  "rules": {
-    "react/prop-types": ["error", { "ignore": ["tracking"] }]
-  }
-}
-```
 
 ### Deepmerge
 
