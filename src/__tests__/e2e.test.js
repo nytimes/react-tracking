@@ -4,7 +4,6 @@
 /* eslint-disable global-require */
 import React, { useContext } from 'react';
 import { mount } from 'enzyme';
-import PropTypes from 'prop-types';
 import hoistNonReactStatics from 'hoist-non-react-statics';
 
 const dispatchTrackingEvent = jest.fn();
@@ -683,7 +682,8 @@ const runTests = useBuiltLib => {
   it('does not prevent components using the legacy context API and hoist-non-react-statics < v3.1.0 from receiving updates', () => {
     const withLegacyContext = DecoratedComponent => {
       class WithLegacyContext extends React.Component {
-        static contextTypes = { theme: PropTypes.string };
+
+        static contextTypes = { theme: () => null };
 
         render() {
           return (
@@ -721,7 +721,7 @@ const runTests = useBuiltLib => {
 
     @track()
     class App extends React.Component {
-      static childContextTypes = { theme: PropTypes.string };
+      static childContextTypes = { theme: () => null };
 
       constructor(props) {
         super(props);
